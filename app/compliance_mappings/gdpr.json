@@ -1,0 +1,34 @@
+{
+  "standard": "GDPR",
+  "description": "General Data Protection Regulation",
+  "controls": {
+    "Article 32": {
+      "title": "Security of Processing",
+      "controls": [
+        {
+          "id": "32.1",
+          "title": "Technical and Organizational Measures",
+          "mapping": "firewall_status",
+          "description": "Implement appropriate technical and organizational measures to ensure a level of security appropriate to the risk."
+        },
+        {
+          "id": "32.2",
+          "title": "Risk Assessment",
+          "mapping": "antivirus_status",
+          "description": "Take into account the risks that are presented by processing, in particular from accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to personal data transmitted, stored or otherwise processed."
+        }
+      ]
+    },
+    "Article 25": {
+      "title": "Data Protection by Design and by Default",
+      "controls": [
+        {
+          "id": "25.1",
+          "title": "Data Protection by Design",
+          "mapping": "password_policy",
+          "description": "Implement appropriate technical and organizational measures, such as pseudonymization, which are designed to implement data-protection principles."
+        }
+      ]
+    }
+  }
+}
