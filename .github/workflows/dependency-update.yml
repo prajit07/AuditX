@@ -1,0 +1,52 @@
+name: Dependency Update
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'  # Run every Sunday at midnight
+  workflow_dispatch:
+
+jobs:
+  update-dependencies:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Install pip-tools
+      run: |
+        python -m pip install --upgrade pip
+        pip install pip-tools
+
+    - name: Update requirements.txt
+      run: |
+        pip-compile --upgrade requirements.txt -o requirements-new.txt || true
+
+    - name: Check for updates
+      id: check
+      run: |
+        if [ -f requirements-new.txt ]; then
+          if ! diff -q requirements.txt requirements-new.txt > /dev/null; then
+            echo "updates=true" >> $GITHUB_OUTPUT
+            mv requirements-new.txt requirements.txt
+          else
+            echo "updates=false" >> $GITHUB_OUTPUT
+            rm requirements-new.txt
+          fi
+        else
+          echo "updates=false" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Create Pull Request
+      if: steps.check.outputs.updates == 'true'
+      uses: peter-evans/create-pull-request@v5
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        commit-message: 'Update dependencies'
+        title: 'Update Python dependencies'
+        body: 'Automated dependency update'
+        branch: 'deps/update-dependencies'
